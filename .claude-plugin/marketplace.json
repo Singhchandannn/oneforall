@@ -1,0 +1,16 @@
+{
+  "name": "singhchandannn-oneforall",
+  "metadata": {
+    "description": "Oneforall tools for directing and rendering animated short films and product videos."
+  },
+  "owner": {
+    "name": "singhchandannn"
+  },
+  "plugins": [
+    {
+      "name": "oneforall",
+      "source": "./",
+      "description": "Direct original films and product demos with 99 film styles and seven motion looks."
+    }
+  ]
+}

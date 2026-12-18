@@ -24,10 +24,12 @@ def main():
     ap.add_argument("--strict", action="store_true", help="also fail on missing combined-render dependencies")
     args = ap.parse_args()
     errors, missing = [], []
+    compact = (ROOT / "COMPACT.md").is_file()
+    presentation = ("WORKFLOW.md", "styles/README.md") if compact else ("gallery/styles.html", "gallery/gallery.html")
     for name in ("SKILL.md", "AGENTS.md", "README.md", "LICENSE", "MOTION.md", "DIRECTOR.md",
                  "TECHNIQUE.md", "MY-STYLES.md", "lib/motion.js", "lib/ui_kit.js", "lib/bridge.js",
                  "scripts/oneforall.mjs", "scripts/render.py", "templates/starter.html", "core/render/video.mjs",
-                 "gallery/styles.html", "gallery/gallery.html", "references/integration.md"):
+                 *presentation, "references/integration.md"):
         if not (ROOT/name).is_file():
             errors.append(name)
     if (ROOT/"SKILL.md").is_file() and not (ROOT/"SKILL.md").read_text(encoding="utf8").startswith("---\nname: oneforall\n"):
@@ -36,8 +38,11 @@ def main():
     folders = {p.name for p in (ROOT/"styles").iterdir() if p.is_dir() and not p.name.startswith("_")}
     if folders != {s["slug"] for s in catalog} or len(folders) != len(catalog):
         errors.append("style list and catalog disagree")
+    if compact:
+        print("Compact skill | text catalog and production tools | demo media and full example projects in plugin")
+    examples = () if compact else ("poster.jpg", "demo")
     for slug in folders:
-        for name in ("style.json", "STYLE.md", "DEMO.md", "poster.jpg", "demo"):
+        for name in ("style.json", "STYLE.md", "DEMO.md", *examples):
             if not (ROOT/"styles"/slug/name).exists():
                 errors.append(f"{slug}/{name}")
     looks = json.loads((ROOT/"looks/looks.json").read_text(encoding="utf8"))["looks"]

@@ -1,0 +1,11 @@
+{
+  "name": "oneforall",
+  "version": "1.1.0",
+  "description": "Plan and render original short films, UI reels and product demos with 99 film styles, seven motion looks, sound and timing checks.",
+  "author": {
+    "name": "singhchandannn"
+  },
+  "repository": "https://github.com/singhchandannn/oneforall",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["animation", "film", "motion-design", "video"]
+}

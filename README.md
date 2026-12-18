@@ -24,7 +24,28 @@ The [orbit study](templates/starter.html) uses a spring to move the satellite. I
 
 Open [gallery/styles.html](gallery/styles.html) locally to search by subject, category, English name, Chinese name or folder. The [motion gallery](gallery/gallery.html) demonstrates movement separately from style. Each style includes a direction guide, a poster, example code and production notes. You can also [save a personal style](MY-STYLES.md).
 
-## Install the skill
+## Install in Claude
+
+Open the [latest release](https://github.com/singhchandannn/oneforall/releases/latest) and use **one** of the attached ZIPs. If there are no release assets yet, follow the [build and upload guide](docs/CLAUDE_INSTALL.md).
+
+| Where you are installing | File to upload | What you get |
+|---|---|---|
+| Claude Desktop or web, Customize → Plugins | `oneforall-plugin.zip` | All 99 styles, film examples, posters, motion clips, galleries and production tools |
+| Customize → Skills → Upload a skill | `oneforall-skill.zip` | All 99 style guides and demo notes, seven looks and core tools without the large sample assets |
+
+Upload the chosen ZIP intact. The automatic GitHub **Source code** archives include an extra folder. Use the named release assets for Claude uploads.
+
+For Claude Code, install this repository as a marketplace from the terminal.
+
+```sh
+claude plugin marketplace add singhchandannn/oneforall
+claude plugin install oneforall@singhchandannn-oneforall
+claude plugin list
+```
+
+Start a new session and try `/oneforall:oneforall List the styles in Painting & Illustration.` In chat, choose **oneforall** from the skills menu. Install only one edition to avoid duplicate suggestions.
+
+## Install the skill from a local folder
 
 Copy the entire `oneforall` folder into your agent's skills directory. The agent should see `oneforall/SKILL.md` directly. When extracting a ZIP, keep only one enclosing folder named `oneforall`.
 
