@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>oneforall · Orbit timing study</title>
+<style>
+  html, body { margin:0; background:#101c2b; overflow:hidden }
+  canvas { display:block; width:100vw; height:100vh; object-fit:contain }
+</style>
+<canvas id="art"></canvas>
+<script src="/lib/motion.js"></script>
+<script src="/lib/ui_kit.js"></script>
+<script type="module">
+import {clamp, ss, lerp} from '/core/lib.js';
+const W=/*SIZE*/1920, H=1080, U=Math.min(W,H);
+const art=document.getElementById('art'), g=art.getContext('2d');
+art.width=W; art.height=H;
+const middle=[W/2,H/2-U*.08];
+const end=3.6;
+const keys=[[0,0],[.30,1.86],[1.12,3.88],[1.72,Math.PI*2]];
+function angle(t) {
+  if(t>=2.52) return 2*Math.PI;
+  const settle=ss((t-2.1)/.42);
+  return lerp(OM.chase(t,keys,{zeta:.78,omega:12}),Math.PI*2,settle);
+}
+function point(a) {
+  const x=.337*U*Math.cos(a), y=.162*U*Math.sin(a);
+  return [middle[0]+x*.866+y*.5, middle[1]-x*.5+y*.866];
+}
+function circle(x,y,r,c) {
+  g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill();
+}
+function draw(t) {
+  const a=angle(t);
+  g.fillStyle='#101c2b'; g.fillRect(0,0,W,H);
+  const [cx,cy]=middle;
+  g.save();g.translate(cx,cy);g.rotate(-Math.PI/6);
+  g.lineWidth=U*.002;
+  for(let i=0;i<9;i++) {
+    g.strokeStyle=i===0?'#f4ecd9':'#325067';
+    g.beginPath();g.ellipse(0,0,U*.337,U*.162,i*.19,0,Math.PI*2);g.stroke();
+  }
+  g.restore();
+  circle(cx,cy,U*.087,'#8ce5c5');
+  circle(cx,cy,U*.044,'#101c2b');
+  const [x,y]=point(a);
+  circle(x,y,.041*U,'#101c2b');circle(x,y,.032*U,'#ff8257');
+  g.textAlign='center';g.textBaseline='middle';
+  g.font='bold '+U*.066+'px system-ui,sans-serif';
+  g.fillStyle='#f4ecd9';g.fillText('oneforall',W/2,H/2+U*.335);
+}
+// All motion comes from time. The projection below supplies the same position to QA.
+window.DUR=end;
+window.EV=[{t:.30,kind:'lift'},{t:1.12,kind:'turn'},{t:1.72,kind:'land'}];
+window.render=draw;
+window.__meta={w:W,h:H,fps:30,read:[[2.6,3.5]],cuts:[],inFrame:{satellite:[0,end,'whole']}};
+window.__track=t=>{
+  const [x,y]=point(angle(t));
+  return {satellite:{x,y,w:.064*U,h:.064*U,op:1},hub:{x:middle[0],y:middle[1],w:.174*U,h:.174*U,op:1}};
+};
+window.__motion=(a,b)=>.337*U*(Math.abs(angle(b)-angle((a+b)/2))+Math.abs(angle((a+b)/2)-angle(a)));
+window.TEXTS=()=>[{id:'title',text:'oneforall',x0:W/2-U*.24,x1:W/2+U*.24,y0:H/2+U*.28,y1:H/2+U*.39}];
+await document.fonts.ready;
+draw(0);window.READY=true;
+if(new URLSearchParams(location.search).has('play')){
+  const start=performance.now();
+  function frame(t){draw(((t-start)/1000)%end);requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+}
+</script>
+</html>

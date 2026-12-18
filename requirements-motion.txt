@@ -1,0 +1,4 @@
+playwright
+brotli
+matplotlib
+opencv-python-headless
